@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Crafto design tokens */
+  --base-color:          #2946f3;
+  --white:               #ffffff;
+  --black:               #000000;
+  --dark-gray:           #232323;
+  --medium-gray:         #717580;
+  --extra-medium-gray:   #e4e4e4;
+  --light-gray:          #a8a8a8;
+  --very-light-gray:     #f7f7f7;
+  --charcoal-blue:       #202329;
+  --slate-blue:          #262b35;
+  --dark-slate-blue:     #1f232c;
+  --red:                 #dc3131;
+  --green:               #2ebb79;
+  --yellow:              #ffea23;
+  --golden-yellow:       #fd961e;
+  --cornflower-blue:     #445fed;
+  --majorelle-blue:      #724ade;
+  --tropical-blue:       #1ea3b1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--primary-font);
+  --font-alt:  var(--alt-font);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Crafto keyframes ── */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(15px); }
+  100% { transform: translateY(30px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--primary-font), sans-serif;
+  font-size: 16px;
+  line-height: 30px;
+  font-weight: 400;
+  color: var(--medium-gray);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--alt-font), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--dark-gray);
+  margin: 0;
+}
+
+h1 { font-size: 4.375rem; line-height: 4.375rem; }
+h2 { font-size: 3.438rem; line-height: 3.438rem; }
+h3 { font-size: 2.813rem; line-height: 3.125rem; }
+h4 { font-size: 2.375rem; line-height: 2.7rem; }
+h5 { font-size: 2rem;     line-height: 2.2rem; }
+h6 { font-size: 1.75rem;  line-height: 1.95rem; }
+
+a {
+  transition: all 400ms cubic-bezier(0.37, 0, 0.63, 1);
+  text-decoration: none;
+}
+
+.btn {
+  transition: all 400ms cubic-bezier(0.37, 0, 0.63, 1);
+  border-radius: 9999px;
+  font-family: var(--primary-font), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
 }
